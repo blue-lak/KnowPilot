@@ -1,0 +1,45 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: pgvector/pgvector:pg16
+        env:
+          POSTGRES_USER: knowpilot
+          POSTGRES_PASSWORD: knowpilot_ci
+          POSTGRES_DB: knowpilot
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U knowpilot -d knowpilot"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+      redis:
+        image: redis:7-alpine
+        ports:
+          - 6379:6379
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 5s
+          --health-timeout 3s
+          --health-retries 10
+    env:
+      POSTGRES_USER: knowpilot
+      POSTGRES_PASSWORD: knowpilot_ci
+      POSTGRES_DB: knowpilot
+      POSTGRES_PORT: 5432
+      REDIS_PORT: 6379
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - run: uv sync --dev
+      - run: uv run ruff check .
+      - run: uv run pytest -q
