@@ -50,7 +50,7 @@ flowchart LR
 
 ## 路线图
 
-- [ ] **M0 工程地基**：仓库、Docker Compose、FastAPI 骨架、`/health` 真实依赖探测、测试与 CI
+- [x] **M0 工程地基**：仓库、Docker Compose、FastAPI 骨架、`/health` 真实依赖探测、测试与 CI
 - [ ] **M1 文档接入管道**：上传、解析、统一文档模型、切分、向量化、异步任务与状态机
 - [ ] **M2 检索与问答**：混合检索、重排、引用溯源、SSE 流式、拒答
 - [ ] **M3 评测体系**：黄金集、检索与答案指标、配置对比、CI 回归门禁
@@ -61,6 +61,12 @@ flowchart LR
 - [ ] **M8 求职转化**：README、架构图、演示视频、简历 STAR 描述、面试追问演练
 
 详细立项信息见 [项目立项书](docs/project-charter.md)。
+
+## 里程碑技术文档
+
+每完成一个里程碑沉淀一份技术文档：做了什么、为什么这么做、技术栈工作原理、优劣势、踩坑与面试要点。
+
+- [M0 工程地基：Docker 化依赖、FastAPI 骨架、真实健康检查与 CI](docs/milestones/M0-foundations.md)
 
 ## 目录结构（规划）
 
